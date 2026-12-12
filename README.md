@@ -93,3 +93,200 @@ The dashboard provides:
 - Calculation details.
 - Calculation statistics.
 - Operation filtering
+
+🚀 Running the Application with Docker
+
+1. Clone the Repository
+
+git clone https://github.com/mab263/final_project_is601.git
+cd final_project_is601
+
+2. Build and Start the Application
+
+Build and start the Docker containers:
+
+docker compose up --build -d
+
+Check container status:
+
+docker compose ps
+
+The web application and PostgreSQL database should start successfully.
+
+3. Access the Application
+
+Open your browser and navigate to:
+
+Application: http://localhost:8000
+
+FastAPI interactive API documentation: http://localhost:8000/docs
+
+4. Stop the Application
+
+docker compose down
+
+To also remove the database volume and its stored data:
+
+docker compose down -v
+
+Note: The second command permanently removes the database volume and its data.
+
+🗄️ Database Configuration
+
+The application uses PostgreSQL to store user accounts and calculations.
+
+For local development outside Docker, configure the database connection:
+
+export DATABASE_URL="postgresql://YOUR_USERNAME@127.0.0.1:5432/fastapi_db"
+
+Create the application database if it does not already exist:
+
+createdb fastapi_db
+
+For automated integration testing, use a separate test database:
+
+export TEST_DATABASE_URL="postgresql://YOUR_USERNAME@127.0.0.1:5432/fastapi_test"
+
+Create the test database:
+
+createdb fastapi_test
+
+Keep the development and test databases separate.
+
+🧪 Running Automated Tests
+
+The project uses Pytest for automated testing and Playwright for browser-based end-to-end testing.
+
+1. Install Dependencies
+
+pip install -r requirements.txt
+
+2. Install Playwright Chromium
+
+playwright install chromium
+
+3. Run the Complete Test Suite
+
+pytest -v
+
+4. Run Only End-to-End Tests
+
+pytest tests/e2e/test_e2e.py -v
+
+Test Coverage
+
+The automated tests cover:
+
+API functionality.
+
+User registration and authentication.
+
+JWT-protected endpoints.
+
+Calculation BREAD operations.
+
+User-specific calculation access.
+
+Input validation and error handling.
+
+Calculation statistics and averages.
+
+Empty calculation histories.
+
+Front-end functionality.
+
+Operation filtering.
+
+Playwright browser interactions.
+
+Final verified test results:
+
+501 tests passed
+
+100% Python application code coverage
+
+The test suite includes unit tests, integration tests, and Playwright end-to-end tests.
+
+⚙️ GitHub Actions CI/CD
+
+GitHub Actions automates testing, Docker image building, security scanning, and deployment.
+
+The workflow:
+
+Checks out the repository.
+
+Sets up Python.
+
+Starts a PostgreSQL service.
+
+Installs project dependencies.
+
+Installs Playwright Chromium.
+
+Runs the automated test suite.
+
+Builds the Docker image.
+
+Checks the installed setuptools version.
+
+Scans the Docker image using Trivy.
+
+Pushes the image to Docker Hub.
+
+The Docker deployment runs after successful testing and security scanning when changes are pushed to the main branch.
+
+The workflow publishes two image tags:
+
+latest
+
+Git commit SHA
+
+🐳 Docker Hub Repository
+
+Docker Hub – mab263/final_project_is601
+
+Pull the latest image:
+
+docker pull mab263/final_project_is601:latest
+
+🗂️ GitHub Repository
+
+GitHub Repository – final_project_is601
+
+📌 Final Project Status
+
+User registration and authentication implemented.
+
+JWT-protected calculation endpoints implemented.
+
+All five BREAD operations implemented.
+
+User-specific calculation management implemented.
+
+Calculation statistics and reporting dashboard completed.
+
+Calculation history operation filtering implemented.
+
+Front-end integration completed.
+
+Client-side validation implemented.
+
+501 automated tests passing.
+
+100% Python application code coverage.
+
+GitHub Actions CI/CD pipeline successful.
+
+Docker image successfully built, scanned, and published to Docker Hub.
+
+📝 Project Reflection
+
+Throughout this project, I developed a better understanding of how backend services, databases, authentication, and front-end functionality work together in a full-stack application.
+
+One of the most important parts of the project was implementing secure, user-specific calculation management. Using FastAPI, SQLAlchemy, and JWT authentication helped me understand how to protect application endpoints and ensure that users can only access their own records.
+
+I also expanded the application by developing a calculation statistics dashboard and an operation filter for calculation history. These features helped me practice retrieving and processing database information, integrating API responses into the front end, and improving the overall user experience.
+
+Testing and debugging were significant parts of the development process. Using Pytest, integration testing, and Playwright allowed me to identify issues, verify application behavior, and improve reliability. I also gained experience configuring Docker, PostgreSQL, GitHub Actions, and Docker Hub to automate testing and deployment.
+
+Overall, this project strengthened my skills in Python, API development, database management, front-end integration, automated testing, and CI/CD. It also gave me practical experience developing and deploying a complete web application.
