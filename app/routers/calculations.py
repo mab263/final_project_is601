@@ -4,7 +4,7 @@ import math
 from typing import Annotated, List
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response, status
-from sqlalchemy import select
+from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 
 from app.auth import get_current_user
@@ -69,6 +69,27 @@ def browse_calculations(
 
     return db.scalars(statement).all()
 
+@router.get("/statistics")
+def get_calculation_statistics(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Return calculation statistics for the logged-in user."""
+    statement = select(
+        func.count(Calculation.id).label("total_calculations"),
+        func.avg(Calculation.a).label("average_a"),
+        func.avg(Calculation.b).label("average_b"),
+        func.avg(Calculation.result).label("average_result"),
+    ).where(Calculation.user_id == current_user.id)
+
+    statistics = db.execute(statement).one()
+
+    return {
+        "total_calculations": statistics.total_calculations,
+        "average_a": statistics.average_a,
+        "average_b": statistics.average_b,
+        "average_result": statistics.average_result,
+    }
 
 @router.post("", response_model=CalculationRead, status_code=status.HTTP_201_CREATED)
 def add_calculation(
