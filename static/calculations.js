@@ -15,6 +15,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const tableBody = document.getElementById("calculations-body");
     const emptyMessage = document.getElementById("empty-message");
     const loadingMessage = document.getElementById("loading-message");
+    const totalCalculations = document.getElementById("total-calculations");
+    const averageA = document.getElementById("average-a");
+    const averageB = document.getElementById("average-b");
+    const averageResult = document.getElementById("average-result");
 
     const detailsSection = document.getElementById("calculation-details");
     const detailsContent = document.getElementById("details-content");
@@ -176,6 +180,26 @@ document.addEventListener("DOMContentLoaded", () => {
             showError(error.message);
         } finally {
             loadingMessage.hidden = true;
+        }
+    }
+
+    // Load statistics for the logged-in user.
+    async function loadStatistics() {
+        try {
+            const statistics = await apiRequest("/calculations/statistics");
+
+            totalCalculations.textContent = statistics.total_calculations;
+            averageA.textContent = statistics.average_a === null
+                ? "—"
+                : Number(statistics.average_a).toFixed(2);
+            averageB.textContent = statistics.average_b === null
+                ? "—"
+                : Number(statistics.average_b).toFixed(2);
+            averageResult.textContent = statistics.average_result === null
+                ? "—"
+                : Number(statistics.average_result).toFixed(2);
+        } catch (error) {
+            showError(error.message);
         }
     }
 
@@ -383,6 +407,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     );
 
-    // Load the user's calculations when the dashboard opens.
-    loadCalculations();
-});
+// Load the user's calculations and statistics when the dashboard opens.
+loadCalculations();
+loadStatistics();
