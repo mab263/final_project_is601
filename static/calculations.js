@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const emptyMessage = document.getElementById("empty-message");
     const loadingMessage = document.getElementById("loading-message");
     const totalCalculations = document.getElementById("total-calculations");
+    const operationFilter = document.getElementById("operation-filter");
     const averageA = document.getElementById("average-a");
     const averageB = document.getElementById("average-b");
     const averageResult = document.getElementById("average-result");
@@ -138,50 +139,63 @@ document.addEventListener("DOMContentLoaded", () => {
         return button;
     }
 
-    // Browse: retrieve the logged-in user's calculations.
-    async function loadCalculations() {
-        loadingMessage.hidden = false;
-        emptyMessage.hidden = true;
-        tableBody.replaceChildren();
+// Browse: retrieve and filter the logged-in user's calculations.
+async function loadCalculations() {
+    loadingMessage.hidden = false;
+    emptyMessage.hidden = true;
+    tableBody.replaceChildren();
 
-        try {
-            const calculations = await apiRequest("/calculations");
+    try {
+        const calculations = await apiRequest("/calculations");
 
-            calculations.forEach(calculation => {
-                const row = document.createElement("tr");
+        const selectedOperation = operationFilter.value;
 
-                row.appendChild(createCell(calculation.id));
-                row.appendChild(createCell(calculation.a));
-                row.appendChild(createCell(formatOperation(calculation.type)));
-                row.appendChild(createCell(calculation.b));
-                row.appendChild(createCell(calculation.result));
-                row.appendChild(createCell(formatDate(calculation.created_at)));
+        const filteredCalculations = selectedOperation === "all"
+            ? calculations
+            : calculations.filter(
+                calculation => calculation.type === selectedOperation
+            );
 
-                const actionsCell = document.createElement("td");
+        filteredCalculations.forEach(calculation => {
+            const row = document.createElement("tr");
 
-                actionsCell.appendChild(
-                    createActionButton("Read", "read-button", calculation.id)
-                );
+            row.appendChild(createCell(calculation.id));
+            row.appendChild(createCell(calculation.a));
+            row.appendChild(createCell(formatOperation(calculation.type)));
+            row.appendChild(createCell(calculation.b));
+            row.appendChild(createCell(calculation.result));
+            row.appendChild(createCell(formatDate(calculation.created_at)));
 
-                actionsCell.appendChild(
-                    createActionButton("Edit", "edit-button", calculation.id)
-                );
+            const actionsCell = document.createElement("td");
 
-                actionsCell.appendChild(
-                    createActionButton("Delete", "delete-button", calculation.id)
-                );
+            actionsCell.appendChild(
+                createActionButton("Read", "read-button", calculation.id)
+            );
 
-                row.appendChild(actionsCell);
-                tableBody.appendChild(row);
-            });
+            actionsCell.appendChild(
+                createActionButton("Edit", "edit-button", calculation.id)
+            );
 
-            emptyMessage.hidden = calculations.length !== 0;
-        } catch (error) {
-            showError(error.message);
-        } finally {
-            loadingMessage.hidden = true;
-        }
+            actionsCell.appendChild(
+                createActionButton("Delete", "delete-button", calculation.id)
+            );
+
+            row.appendChild(actionsCell);
+            tableBody.appendChild(row);
+        });
+
+        emptyMessage.textContent = calculations.length === 0
+            ? "You don't have any saved calculations yet."
+            : "No calculations found for this operation.";
+
+        emptyMessage.hidden = filteredCalculations.length !== 0;
+
+    } catch (error) {
+        showError(error.message);
+    } finally {
+        loadingMessage.hidden = true;
     }
+}
 
     // Load statistics for the logged-in user.
     async function loadStatistics() {
@@ -388,6 +402,11 @@ document.addEventListener("DOMContentLoaded", () => {
             deleteCalculation(id);
         }
     });
+
+    // Filter calculation history by operation.
+operationFilter.addEventListener("change", () => {
+    loadCalculations();
+});
 
     cancelButton.addEventListener("click", () => {
         resetForm();
