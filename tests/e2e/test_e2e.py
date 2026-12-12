@@ -61,6 +61,38 @@ def test_calculator_add(page, fastapi_server):
     )
     expect(page.locator("#calculations-body")).to_contain_text("15")
 
+@pytest.mark.e2e
+def test_calculation_statistics(page, fastapi_server):
+    """Verify calculation statistics update after creating calculations."""
+    email = unique_email()
+    register_user(page, email)
+    login_user(page, email)
+
+    page.goto(BASE_URL)
+    expect(page.locator("#total-calculations")).to_have_text("0")
+
+    page.locator("#a").fill("10")
+    page.locator("#b").fill("5")
+    page.locator("#type").select_option("Add")
+    page.locator("#save-button").click()
+
+    expect(page.locator("#success-message")).to_have_text(
+        "Calculation added successfully."
+    )
+    expect(page.locator("#total-calculations")).to_have_text("1")
+    expect(page.locator("#average-a")).to_have_text("10.00")
+    expect(page.locator("#average-b")).to_have_text("5.00")
+    expect(page.locator("#average-result")).to_have_text("15.00")
+
+    page.locator("#a").fill("20")
+    page.locator("#b").fill("10")
+    page.locator("#type").select_option("Sub")
+    page.locator("#save-button").click()
+
+    expect(page.locator("#total-calculations")).to_have_text("2")
+    expect(page.locator("#average-a")).to_have_text("15.00")
+    expect(page.locator("#average-b")).to_have_text("7.50")
+    expect(page.locator("#average-result")).to_have_text("10.00")
 
 @pytest.mark.e2e
 def test_calculator_divide_by_zero(page, fastapi_server):
