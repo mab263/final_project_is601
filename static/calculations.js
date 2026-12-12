@@ -409,6 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     );
 
-// Load the user's calculations and statistics when the dashboard opens.
-loadCalculations();
-loadStatistics();
+    // Load the user's calculations and statistics when the dashboard opens.
+    loadCalculations();
+    loadStatistics();
+});
