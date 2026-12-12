@@ -94,192 +94,155 @@ The dashboard provides:
 - Calculation statistics.
 - Operation filtering
 
-🚀 Running the Application with Docker
+## 🚀 Running the Application with Docker
 
-1. Clone the Repository
+### 1. Clone the Repository
 
+```bash
 git clone https://github.com/mab263/final_project_is601.git
 cd final_project_is601
+```
 
-2. Build and Start the Application
+### 2. Build and Start the Application
 
 Build and start the Docker containers:
 
+```bash
 docker compose up --build -d
+```
 
 Check container status:
 
+```bash
 docker compose ps
+```
 
-The web application and PostgreSQL database should start successfully.
+### 3. Access the Application
 
-3. Access the Application
+- Application: http://localhost:8000
+- FastAPI interactive API documentation: http://localhost:8000/docs
 
-Open your browser and navigate to:
+### 4. Stop the Application
 
-Application: http://localhost:8000
-
-FastAPI interactive API documentation: http://localhost:8000/docs
-
-4. Stop the Application
-
+```bash
 docker compose down
+```
 
 To also remove the database volume and its stored data:
 
+```bash
 docker compose down -v
+```
 
-Note: The second command permanently removes the database volume and its data.
+**Note:** The second command permanently removes the database volume and its data.
 
-🗄️ Database Configuration
+## 🗄️ Database Configuration
 
 The application uses PostgreSQL to store user accounts and calculations.
 
-For local development outside Docker, configure the database connection:
+For local development outside Docker:
 
+```bash
 export DATABASE_URL="postgresql://YOUR_USERNAME@127.0.0.1:5432/fastapi_db"
-
-Create the application database if it does not already exist:
-
 createdb fastapi_db
+```
 
 For automated integration testing, use a separate test database:
 
+```bash
 export TEST_DATABASE_URL="postgresql://YOUR_USERNAME@127.0.0.1:5432/fastapi_test"
-
-Create the test database:
-
 createdb fastapi_test
+```
 
 Keep the development and test databases separate.
 
-🧪 Running Automated Tests
+## 🧪 Running Automated Tests
 
-The project uses Pytest for automated testing and Playwright for browser-based end-to-end testing.
+Install dependencies:
 
-1. Install Dependencies
-
+```bash
 pip install -r requirements.txt
+```
 
-2. Install Playwright Chromium
+Install Playwright Chromium:
 
+```bash
 playwright install chromium
+```
 
-3. Run the Complete Test Suite
+Run the complete test suite:
 
+```bash
 pytest -v
+```
 
-4. Run Only End-to-End Tests
+Run only the end-to-end tests:
 
+```bash
 pytest tests/e2e/test_e2e.py -v
+```
 
-Test Coverage
+### Test Coverage
 
-The automated tests cover:
+The automated tests cover API functionality, authentication, BREAD operations, user-specific access, input validation, calculation statistics, operation filtering, and browser interactions.
 
-API functionality.
+**Final verified results:**
+- 501 tests passed.
+- 100% Python application code coverage.
 
-User registration and authentication.
-
-JWT-protected endpoints.
-
-Calculation BREAD operations.
-
-User-specific calculation access.
-
-Input validation and error handling.
-
-Calculation statistics and averages.
-
-Empty calculation histories.
-
-Front-end functionality.
-
-Operation filtering.
-
-Playwright browser interactions.
-
-Final verified test results:
-
-501 tests passed
-
-100% Python application code coverage
-
-The test suite includes unit tests, integration tests, and Playwright end-to-end tests.
-
-⚙️ GitHub Actions CI/CD
+## ⚙️ GitHub Actions CI/CD
 
 GitHub Actions automates testing, Docker image building, security scanning, and deployment.
 
 The workflow:
 
-Checks out the repository.
+1. Checks out the repository.
+2. Sets up Python.
+3. Starts a PostgreSQL service.
+4. Installs project dependencies.
+5. Installs Playwright Chromium.
+6. Runs automated tests.
+7. Builds the Docker image.
+8. Checks the installed setuptools version.
+9. Scans the Docker image using Trivy.
+10. Pushes the image to Docker Hub.
 
-Sets up Python.
+Deployment occurs after successful testing and security scanning when changes are pushed to the `main` branch.
 
-Starts a PostgreSQL service.
+Published image tags:
+- `latest`
+- Git commit SHA
 
-Installs project dependencies.
+## 🐳 Docker Hub Repository
 
-Installs Playwright Chromium.
-
-Runs the automated test suite.
-
-Builds the Docker image.
-
-Checks the installed setuptools version.
-
-Scans the Docker image using Trivy.
-
-Pushes the image to Docker Hub.
-
-The Docker deployment runs after successful testing and security scanning when changes are pushed to the main branch.
-
-The workflow publishes two image tags:
-
-latest
-
-Git commit SHA
-
-🐳 Docker Hub Repository
-
-Docker Hub – mab263/final_project_is601
+[Docker Hub – mab263/final_project_is601](https://hub.docker.com/r/mab263/final_project_is601)
 
 Pull the latest image:
 
+```bash
 docker pull mab263/final_project_is601:latest
+```
 
-🗂️ GitHub Repository
+## 🗂️ GitHub Repository
 
-GitHub Repository – final_project_is601
+[GitHub Repository – final_project_is601](https://github.com/mab263/final_project_is601)
 
-📌 Final Project Status
+## 📌 Final Project Status
 
-User registration and authentication implemented.
+- User registration and authentication implemented.
+- JWT-protected calculation endpoints implemented.
+- All five BREAD operations implemented.
+- User-specific calculation management implemented.
+- Calculation statistics and reporting dashboard completed.
+- Calculation history operation filtering implemented.
+- Front-end integration completed.
+- Client-side validation implemented.
+- 501 automated tests passing.
+- 100% Python application code coverage.
+- GitHub Actions CI/CD pipeline successful.
+- Docker image successfully built, scanned, and published to Docker Hub.
 
-JWT-protected calculation endpoints implemented.
-
-All five BREAD operations implemented.
-
-User-specific calculation management implemented.
-
-Calculation statistics and reporting dashboard completed.
-
-Calculation history operation filtering implemented.
-
-Front-end integration completed.
-
-Client-side validation implemented.
-
-501 automated tests passing.
-
-100% Python application code coverage.
-
-GitHub Actions CI/CD pipeline successful.
-
-Docker image successfully built, scanned, and published to Docker Hub.
-
-📝 Project Reflection
+## 📝 Project Reflection
 
 Throughout this project, I developed a better understanding of how backend services, databases, authentication, and front-end functionality work together in a full-stack application.
 
