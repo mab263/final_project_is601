@@ -188,7 +188,35 @@ def test_browse_rejects_invalid_paging(
         "/calculations", params=params
     ).status_code == validation_status
 
+# ---- Statistics -------------------------------------------------------------
 
+
+def test_statistics_for_an_empty_table(authenticated_client):
+    response = authenticated_client.get("/calculations/statistics")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "total_calculations": 0,
+        "average_a": None,
+        "average_b": None,
+        "average_result": None,
+    }
+
+
+def test_statistics_returns_correct_averages(authenticated_client):
+    create(authenticated_client, "Add", 2, 3)
+    create(authenticated_client, "Add", 4, 5)
+
+    response = authenticated_client.get("/calculations/statistics")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "total_calculations": 2,
+        "average_a": 3.0,
+        "average_b": 4.0,
+        "average_result": 7.0,
+    }
+    
 # ---- Edit ------------------------------------------------------------------
 
 
