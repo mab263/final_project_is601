@@ -103,6 +103,58 @@ def test_calculation_statistics(auth_page, live_server):
 
 
 @pytest.mark.e2e
+def test_calculation_operation_filter(auth_page, live_server):
+    """Verify calculation history can be filtered by operation."""
+    email = unique_email()
+    register_user(auth_page, live_server, email)
+    login_user(auth_page, live_server, email)
+
+    auth_page.goto(live_server)
+
+    # Create an addition calculation.
+    auth_page.locator("#a").fill("10")
+    auth_page.locator("#b").fill("5")
+    auth_page.locator("#type").select_option("Add")
+    auth_page.locator("#save-button").click()
+
+    expect(auth_page.locator("#success-message")).to_have_text(
+        "Calculation added successfully."
+    )
+
+    # Create a subtraction calculation.
+    auth_page.locator("#a").fill("20")
+    auth_page.locator("#b").fill("10")
+    auth_page.locator("#type").select_option("Sub")
+    auth_page.locator("#save-button").click()
+
+    # Verify both calculations appear initially.
+    rows = auth_page.locator("#calculations-body tr")
+    expect(rows).to_have_count(2)
+
+    # Filter to addition only.
+    auth_page.locator("#operation-filter").select_option("Add")
+    expect(rows).to_have_count(1)
+    expect(rows.first).to_contain_text("Addition")
+    expect(rows.first).to_contain_text("15")
+
+    # Filter to subtraction only.
+    auth_page.locator("#operation-filter").select_option("Sub")
+    expect(rows).to_have_count(1)
+    expect(rows.first).to_contain_text("Subtraction")
+    expect(rows.first).to_contain_text("10")
+
+    # Restore all calculations.
+    auth_page.locator("#operation-filter").select_option("all")
+    expect(rows).to_have_count(2)
+
+    # Verify the empty-results message.
+    auth_page.locator("#operation-filter").select_option("Multiply")
+    expect(rows).to_have_count(0)
+    expect(auth_page.locator("#empty-message")).to_have_text(
+        "No calculations found for this operation."
+    )
+
+@pytest.mark.e2e
 def test_calculator_divide_by_zero(auth_page, live_server):
     """Verify that division by zero is rejected by the frontend."""
     email = unique_email()
