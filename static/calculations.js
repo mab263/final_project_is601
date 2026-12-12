@@ -275,6 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             resetForm();
             await loadCalculations();
+            await loadStatistics();
         } catch (error) {
             showError(error.message);
         } finally {
@@ -363,6 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             await loadCalculations();
+            await loadStatistics();
         } catch (error) {
             showError(error.message);
         }
@@ -393,12 +395,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.getElementById("refresh-button").addEventListener(
-        "click",
-        () => {
-            clearMessages();
-            loadCalculations();
-        }
-    );
+    "click",
+    () => {
+        clearMessages();
+        loadCalculations();
+        loadStatistics();
+    });
 
     document.getElementById("close-details-button").addEventListener(
         "click",
